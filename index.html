@@ -35,7 +35,6 @@
   <tr><th>Data</th><th>Service</th><th>Purpose</th></tr>
   <tr><td>Your Telegram chat ID (only after you tap "Connect" and open the bot)</td><td>Telegram Bot API</td><td>To send you daily hearing reminders</td></tr>
   <tr><td>A one-time device registration token</td><td>LawyerTracker Telegram Relay (Vercel serverless function)</td><td>To route Telegram notifications to your device without embedding a shared bot token in the app</td></tr>
-  <tr><td>CAPTCHA images from eCourts (ecourts.gov.in)</td><td>On-device OCR model</td><td>Solved entirely on your device; no image is sent to any server</td></tr>
 </table>
 <p>The app queries the eCourts portal (services.ecourts.gov.in) directly from your device to search for and refresh case information. These requests are identical to using the eCourts website in a browser.</p>
 
