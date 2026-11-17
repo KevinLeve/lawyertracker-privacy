@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LawyerTracker — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.7; }
+  h1 { color: #1a1a2e; }
+  h2 { color: #16213e; margin-top: 2em; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  td, th { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  th { background: #f5f5f5; }
+  .meta { color: #666; font-size: 0.9em; }
+  a { color: #0066cc; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — LawyerTracker</h1>
+<p class="meta"><strong>Effective date:</strong> 17 November 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Kevin B &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a></p>
+
+<h2>1. Overview</h2>
+<p>LawyerTracker is a local-first case-tracking app for advocates practising in Tamil Nadu courts. All case data is stored exclusively on your device. The app does not operate its own servers for storing user data.</p>
+
+<h2>2. Data We Collect</h2>
+<h3>On-device only (never leaves your device)</h3>
+<ul>
+  <li>Court case information you search for and save (case numbers, party names, hearing dates, court locations, advocate names).</li>
+  <li>Your advocate profile (name, bar registration details) that you enter in Settings.</li>
+  <li>App configuration and notification preferences.</li>
+</ul>
+
+<h3>Sent to third-party services (with your action)</h3>
+<table>
+  <tr><th>Data</th><th>Service</th><th>Purpose</th></tr>
+  <tr><td>Your Telegram chat ID (only after you tap "Connect" and open the bot)</td><td>Telegram Bot API</td><td>To send you daily hearing reminders</td></tr>
+  <tr><td>A one-time device registration token</td><td>LawyerTracker Telegram Relay (Vercel serverless function)</td><td>To route Telegram notifications to your device without embedding a shared bot token in the app</td></tr>
+  <tr><td>CAPTCHA images from eCourts (ecourts.gov.in)</td><td>On-device OCR model</td><td>Solved entirely on your device; no image is sent to any server</td></tr>
+</table>
+<p>The app queries the eCourts portal (services.ecourts.gov.in) directly from your device to search for and refresh case information. These requests are identical to using the eCourts website in a browser.</p>
+
+<h2>3. Data We Do NOT Collect</h2>
+<ul>
+  <li>We do not collect analytics, crash reports, or usage data.</li>
+  <li>We do not share any data with advertisers.</li>
+  <li>We do not store any of your data on our servers.</li>
+  <li>We do not access your contacts, camera, microphone, location, or files.</li>
+</ul>
+
+<h2>4. Telegram Notifications (Optional)</h2>
+<p>If you choose to connect Telegram:</p>
+<ul>
+  <li>You initiate the connection by tapping "Connect" in Settings and opening the Telegram bot link.</li>
+  <li>Your Telegram chat ID is stored locally on your device and in the relay service's key-value store (Vercel KV), associated only with an anonymous device token — never with your name or any personally identifying information.</li>
+  <li>You can disconnect at any time from Settings → Telegram → Disconnect. This deletes your device token from the relay immediately.</li>
+</ul>
+
+<h2>5. eCourts Data</h2>
+<p>Case data displayed in the app is sourced from the public eCourts portal (ecourts.gov.in), operated by the National Informatics Centre (NIC) on behalf of the Supreme Court of India. LawyerTracker does not modify, sell, or redistribute this data.</p>
+
+<h2>6. Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Why</th></tr>
+  <tr><td>INTERNET</td><td>To query the eCourts portal and the Telegram relay</td></tr>
+  <tr><td>SCHEDULE_EXACT_ALARM</td><td>To deliver hearing reminders at the precise time you set</td></tr>
+  <tr><td>RECEIVE_BOOT_COMPLETED</td><td>To re-register alarms after a device restart</td></tr>
+  <tr><td>POST_NOTIFICATIONS</td><td>To show hearing reminder notifications</td></tr>
+</table>
+
+<h2>7. Data Retention &amp; Deletion</h2>
+<p>All case data is stored in a local SQLite database on your device. To delete all data, uninstall the app. There is no account to delete; uninstalling is complete deletion.</p>
+
+<h2>8. Children's Privacy</h2>
+<p>This app is intended for adult advocates. We do not knowingly collect data from children under 13.</p>
+
+<h2>9. Changes to This Policy</h2>
+<p>If we make material changes, the updated policy will be posted at this URL with a new effective date.</p>
+
+<h2>10. Contact</h2>
+<p>For questions: <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a></p>
+</body>
+</html>
