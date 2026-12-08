@@ -17,7 +17,7 @@
 </head>
 <body>
 <h1>Privacy Policy — LawyerTracker</h1>
-<p class="meta"><strong>Effective date:</strong> 17 November 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Kevin B &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a></p>
+<p class="meta"><strong>Effective date:</strong> 8 December 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Kevin B &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a></p>
 
 <h2>1. Overview</h2>
 <p>LawyerTracker is a local-first case-tracking app for advocates practising in Tamil Nadu courts. All case data is stored exclusively on your device. The app does not operate its own servers for storing user data.</p>
@@ -33,8 +33,8 @@
 <h3>Sent to third-party services (with your action)</h3>
 <table>
   <tr><th>Data</th><th>Service</th><th>Purpose</th></tr>
-  <tr><td>Your Telegram chat ID (only after you tap "Connect" and open the bot)</td><td>Telegram Bot API</td><td>To send you daily hearing reminders</td></tr>
-  <tr><td>A one-time device registration token</td><td>LawyerTracker Telegram Relay (Vercel serverless function)</td><td>To route Telegram notifications to your device without embedding a shared bot token in the app</td></tr>
+  <tr><td>The text of each Telegram reminder (case number, party names, court, stage, hearing date and your name) and your Telegram chat ID — only if you connect Telegram</td><td>LawyerTracker Telegram Relay, which passes it to the Telegram Bot API</td><td>To deliver the reminders you asked for. The relay forwards each message and does not store its text or your chat ID.</td></tr>
+  <tr><td>A random device ID created when you connect Telegram (no name, phone number or other personal details)</td><td>LawyerTracker Telegram Relay (Vercel)</td><td>To recognise your installation and prevent misuse of the relay. Kept on the relay; see section 7.</td></tr>
 </table>
 <p>The app queries the eCourts portal (services.ecourts.gov.in) directly from your device to search for and refresh case information. These requests are identical to using the eCourts website in a browser.</p>
 
@@ -42,7 +42,7 @@
 <ul>
   <li>We do not collect analytics, crash reports, or usage data.</li>
   <li>We do not share any data with advertisers.</li>
-  <li>We do not store any of your data on our servers.</li>
+  <li>We do not store your cases, your profile, your messages or your Telegram chat ID on our servers. The only thing the relay keeps is the random device ID described above.</li>
   <li>We do not access your contacts, camera, microphone, location, or files.</li>
 </ul>
 
@@ -50,8 +50,9 @@
 <p>If you choose to connect Telegram:</p>
 <ul>
   <li>You initiate the connection by tapping "Connect" in Settings and opening the Telegram bot link.</li>
-  <li>Your Telegram chat ID is stored locally on your device and in the relay service's key-value store (Vercel KV), associated only with an anonymous device token — never with your name or any personally identifying information.</li>
-  <li>You can disconnect at any time from Settings → Telegram → Disconnect. This deletes your device token from the relay immediately.</li>
+  <li>Your Telegram chat ID is stored only on your device. It is sent with each reminder so the relay can deliver it, and is not stored by the relay.</li>
+  <li>The relay keeps a record for your installation containing a random device ID, a one-way hash of its access key, and when it was created and last used. It contains no personal information.</li>
+  <li>You can disconnect at any time from Settings → Telegram → Disconnect. Your phone then stops sending reminders to Telegram straight away.</li>
 </ul>
 
 <h2>5. eCourts Data</h2>
@@ -69,11 +70,12 @@
 <h2 id="data-deletion">7. Data Retention &amp; Deletion</h2>
 <p>You can delete your data at any time using either of the following methods:</p>
 <ul>
-  <li><strong>Delete Telegram notification data:</strong> Open the app → Settings → Telegram → tap <em>Disconnect</em>. This immediately and permanently deletes your device token from the relay server. No further notification data is sent or stored after disconnection.</li>
+  <li><strong>Stop Telegram notifications:</strong> Open the app → Settings → Telegram → tap <em>Disconnect</em>. No further reminders are sent. Reminder text is never stored by the relay, so there is no message history to delete.</li>
   <li><strong>Delete all local data:</strong> Uninstall the app from your device. This deletes the entire local database including all saved cases, your advocate profile, and all app settings. This action cannot be undone.</li>
 </ul>
 <p>There is no account or server-side user profile to delete. All case data lives only on your device.</p>
-<p>To request data deletion by email: <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a></p>
+<p><strong>What the relay keeps:</strong> only the random device record described in section 4 (no name, chat ID or case details). It is kept so your installation can keep using Telegram reminders, and is not linked to you.</p>
+<p>To request deletion of any data, or for questions, email <a href="mailto:kevinleve@yahoo.com">kevinleve@yahoo.com</a>.</p>
 
 <h2>8. Children's Privacy</h2>
 <p>This app is intended for adult advocates. We do not knowingly collect data from children under 13.</p>
